@@ -4,3 +4,4 @@ __pycache__/
 *.class
 rust_main
 uv.lock
+.java_build/

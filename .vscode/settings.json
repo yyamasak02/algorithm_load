@@ -1,0 +1,17 @@
+{
+    // Java: 保存時に整形 (ルールは java-style/eclipse-formatter.xml)
+    "[java]": {
+        "editor.defaultFormatter": "redhat.java",
+        "editor.formatOnSave": true,
+        "editor.detectIndentation": false,
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4
+    },
+    "java.format.enabled": true,
+    "java.format.settings.url": "java-style/eclipse-formatter.xml",
+    "java.format.settings.profile": "AlgorithmLoad",
+
+    // Java: Checkstyle (pre-commit と同じルール。version は java-style/checkstyle.sh の VERSION と揃える)
+    "java.checkstyle.configuration": "${workspaceFolder}/java-style/checkstyle.xml",
+    "java.checkstyle.version": "9.3"
+}

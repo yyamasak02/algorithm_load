@@ -7,6 +7,17 @@ repos:
         args: [--fix]
       - id: ruff-format
 
+  # Java - Checkstyle (ルールは java-style/checkstyle.xml。old/ は過去の解答の退避先なので対象外)
+  - repo: local
+    hooks:
+      - id: checkstyle
+        name: checkstyle
+        entry: java-style/checkstyle.sh
+        language: system
+        types: [java]
+        exclude: (^|/)old/
+        require_serial: true
+
   # General - trailing whitespace
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.5.0

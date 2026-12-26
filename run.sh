@@ -2,11 +2,12 @@
 # 使い方:
 #   ./run.sh 447            contest_447 の default_folders を全部実行
 #   ./run.sh 447 d          contest_447 の d を実行
-#   ./run.sh 447 d -p java  言語指定 (python/java/rust)
+#   ./run.sh 447 d -p java  言語指定 (python/java/rust/kotlin)
 #   ./run.sh 447 d -j       Java で実行 (-p java と同じ。--java も可)
 #   ./run.sh 447 -j         contest_447 の default_folders を Java で実行
+#   ./run.sh 447 d -k       Kotlin で実行 (-p kotlin と同じ。--kotlin も可)
 #   ./run.sh -h             このヘルプを表示 (引数なしでも表示)
-# 言語を省略した場合: main.py があれば python、なければ Main.java → main.rs の順で自動判定
+# 言語を省略した場合: main.py があれば python、なければ Main.java → main.rs → Main.kt の順で自動判定
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -29,6 +30,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     -h|--help) usage; exit 0 ;;
     -j|--java) lang=(-p java); shift ;;
+    -k|--kotlin) lang=(-p kotlin); shift ;;
     -p|--pro)
       [[ $# -ge 2 ]] || { echo "[ERROR] $1 には言語名が必要です" >&2; exit 1; }
       lang=(-p "$2"); shift 2 ;;

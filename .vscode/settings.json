@@ -13,5 +13,10 @@
 
     // Java: Checkstyle (pre-commit と同じルール。version は java-style/checkstyle.sh の VERSION と揃える)
     "java.checkstyle.configuration": "${workspaceFolder}/java-style/checkstyle.xml",
-    "java.checkstyle.version": "9.3"
+    "java.checkstyle.version": "9.3",
+
+    // Java 拡張機能 (redhat.java) には settings.gradle.kts を読み込ませない。
+    // settings.gradle.kts は Kotlin LSP 用で、読み込ませると問題フォルダごとに bin/ が作られる。
+    // Java ファイルは Gradle を使わずにそのまま扱わせる (定義ジャンプもこの方式で動く)。
+    "java.import.gradle.enabled": false
 }

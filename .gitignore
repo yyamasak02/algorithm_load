@@ -5,3 +5,8 @@ __pycache__/
 rust_main
 uv.lock
 .java_build/
+.kotlin_build/
+# settings.gradle.kts (Kotlin LSP 用の Gradle 設定) が作るキャッシュとビルド成果物
+.gradle/
+/build/
+.kotlin/

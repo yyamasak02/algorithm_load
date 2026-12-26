@@ -38,6 +38,6 @@ if [[ -e "$dst" ]]; then
 else
   cp -r "$TEMPLATE" "$dst"
   # template 側で生成されたキャッシュやビルド成果物は持ち込まない
-  find "$dst" \( -name __pycache__ -o -name .java_build -o -name rust_main -o -name old \) -prune -exec rm -rf {} +
+  find "$dst" \( -name __pycache__ -o -name .java_build -o -name .kotlin_build -o -name rust_main -o -name old \) -prune -exec rm -rf {} +
   echo "[INFO] 作成しました: $dst"
 fi

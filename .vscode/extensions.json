@@ -1,6 +1,7 @@
 {
     "recommendations": [
         "redhat.java",
-        "shengchen.vscode-checkstyle"
+        "shengchen.vscode-checkstyle",
+        "JetBrains.kotlin-server"
     ]
 }

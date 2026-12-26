@@ -31,6 +31,7 @@ SOURCE_FILES: dict[str, str] = {
     "python": "main.py",
     "java": "Main.java",
     "rust": "main.rs",
+    "kotlin": "Main.kt",
 }
 
 
@@ -64,6 +65,18 @@ def build(folder: str, language: str) -> list[str] | None:
             print("[ERROR] rustc failed")
             return None
         return [binary]
+    if language == "kotlin":
+        # Kotlin 標準ライブラリを同梱した実行可能 jar を作り、java で起動する
+        out_dir = f"{folder}/.kotlin_build"
+        os.makedirs(out_dir, exist_ok=True)
+        jar = f"{out_dir}/Main.jar"
+        result = subprocess.run(
+            ["kotlinc", src, "-include-runtime", "-nowarn", "-d", jar]
+        )
+        if result.returncode != 0:
+            print("[ERROR] kotlinc failed")
+            return None
+        return ["java", "-Xss512m", "-jar", jar]
     return None
 
 
@@ -94,7 +107,10 @@ def main():
         "--pro",
         type=str,
         default=None,
-        help="python/java/rust (省略時: main.py があれば python, なければ自動判定)",
+        help=(
+            "python/java/rust/kotlin "
+            "(省略時: main.py があれば python, なければ自動判定)"
+        ),
     )
     parser.add_argument("-d", "--dir", type=str, default=None)
     parser.add_argument("-t", "--target", type=str, default=None)
